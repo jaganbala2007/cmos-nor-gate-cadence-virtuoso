@@ -1,0 +1,34 @@
+// Generated for: spectre
+// Design: gates NOR_GATE schematic
+// Simulator: Spectre
+// Technology: gpdk090 (90nm CMOS Generic PDK)
+
+simulator lang=spectre
+global 0 vdd!
+
+// Subcircuit Definition: NOR_GATE
+subckt NOR_GATE va vb vout vdd gnd
+    // Pull-Up Network (PUN): Series PMOS transistors
+    PM0 (net19 va vdd vdd) gpdk090_pmos1v w=120n l=100n m=1
+    PM1 (vout vb net19 vdd) gpdk090_pmos1v w=120n l=100n m=1
+
+    // Pull-Down Network (PDN): Parallel NMOS transistors
+    NM0 (vout va gnd gnd) gpdk090_nmos1v w=120n l=100n m=1
+    NM1 (vout vb gnd gnd) gpdk090_nmos1v w=120n l=100n m=1
+ends NOR_GATE
+
+// Testbench Instance
+I0 (va vb vout vdd gnd) NOR_GATE
+
+// Power Supply & Pulse Input Stimuli
+Vdd (vdd 0) vsource dc=1.0 type=dc
+Vgnd (gnd 0) vsource dc=0 type=dc
+Vva (va 0) vsource type=pulse val0=0 val1=1.0 period=40n width=20n delay=0 rise=50p fall=50p
+Vvb (vb 0) vsource type=pulse val0=0 val1=1.0 period=20n width=10n delay=0 rise=50p fall=50p
+
+// Simulation Analysis Setup
+tran tran stop=100n errpreset=moderate write="spectre.ic" writefinal="spectre.fc" 
++   annotate=status maxiters=5 
+
+// Output Save Options
+save va vb vout

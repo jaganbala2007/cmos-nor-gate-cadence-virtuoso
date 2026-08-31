@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this CMOS NOR design or layout artifacts in your research or portfolio, please cite it as below."
+title: "CMOS NOR Gate Design, Layout & Physical Verification using Cadence Virtuoso (gpdk090)"
+authors:
+  - family-names: "B"
+    given-names: "Jagadeesh"
+    affiliation: "VLSI & Custom IC Design Portfolio"
+date-released: 2026-08-31
+repository-code: "https://github.com/jaganbala2007/cmos-nor-gate-cadence-virtuoso"
+keywords:
+  - "VLSI"
+  - "CMOS NOR Gate"
+  - "Cadence Virtuoso"
+  - "Spectre"
+  - "Assura DRC"
+  - "Assura LVS"
+  - "gpdk090"
+license: "MIT"
